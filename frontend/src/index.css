@@ -1,0 +1,158 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Colours: black and white. Every accent colour (green, amber, violet, blue…) maps to
+   the same greys, so the UI stays monochrome. Red is kept for errors only. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink-950: #000000;
+  --color-ink-900: #0d0d0d;
+  --color-ink-800: #262626;
+  --color-ink-700: #404040;
+  --color-ink-600: #525252;
+  --color-ink-500: #6b6b6b;
+  --color-ink-400: #9b9b9b;
+
+  --color-brand-50: #f4f4f4;
+  --color-brand-100: #ececec;
+  --color-brand-200: #dcdcdc;
+  --color-brand-300: #a3a3a3;
+  --color-brand-500: #262626;
+  --color-brand-600: #0d0d0d;
+  --color-brand-700: #000000;
+  --color-violet-accent: #0d0d0d;
+
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f4;
+  --color-slate-200: #e3e3e3;
+  --color-slate-300: #d4d4d4;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #737373;
+
+  --color-emerald-50: #f4f4f4;
+  --color-emerald-100: #e3e3e3;
+  --color-emerald-500: #262626;
+  --color-emerald-600: #0d0d0d;
+  --color-emerald-700: #0d0d0d;
+  --color-amber-50: #f4f4f4;
+  --color-amber-100: #e3e3e3;
+  --color-amber-200: #d4d4d4;
+  --color-amber-500: #404040;
+  --color-amber-600: #404040;
+  --color-amber-700: #262626;
+  --color-amber-800: #0d0d0d;
+  --color-amber-900: #0d0d0d;
+  --color-violet-50: #f4f4f4;
+  --color-violet-100: #e3e3e3;
+  --color-violet-500: #262626;
+  --color-violet-600: #0d0d0d;
+  --color-violet-700: #0d0d0d;
+  --color-sky-50: #f4f4f4;
+  --color-sky-100: #e3e3e3;
+  --color-sky-500: #404040;
+  --color-sky-600: #262626;
+  --color-sky-700: #0d0d0d;
+  --color-blue-50: #f4f4f4;
+  --color-blue-100: #e3e3e3;
+  --color-blue-500: #404040;
+  --color-blue-600: #262626;
+  --color-blue-700: #0d0d0d;
+  --color-indigo-50: #f4f4f4;
+  --color-indigo-500: #262626;
+  --color-indigo-600: #0d0d0d;
+  --color-purple-50: #f4f4f4;
+  --color-purple-500: #262626;
+  --color-purple-600: #0d0d0d;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.05);
+  --shadow-lift: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-pop: 0 20px 48px -12px rgb(0 0 0 / 0.18);
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Scale everything up a little on big screens, so pages don't look tiny. */
+  @media (min-width: 96rem) {
+    html { font-size: 106.25%; }
+  }
+  @media (min-width: 120rem) {
+    html { font-size: 112.5%; }
+  }
+  @media (min-width: 160rem) {
+    html { font-size: 125%; }
+  }
+  body {
+    @apply bg-white text-ink-900;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    @apply bg-brand-100 text-brand-700;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* Rendered answers and summaries. */
+@layer components {
+  .prose-answer {
+    @apply text-[15px] leading-7 text-ink-800;
+  }
+  .prose-answer p {
+    @apply my-2 first:mt-0 last:mb-0;
+  }
+  .prose-answer ul {
+    @apply my-2 list-disc space-y-1 pl-5 marker:text-ink-400;
+  }
+  .prose-answer ol {
+    @apply my-2 list-decimal space-y-1 pl-5 marker:text-ink-400;
+  }
+  .prose-answer .katex-display {
+    @apply my-3 overflow-x-auto overflow-y-hidden py-1;
+  }
+  .prose-answer .katex {
+    font-size: 1.08em;
+  }
+  .prose-answer strong {
+    @apply font-semibold text-ink-900;
+  }
+  .prose-answer h1,
+  .prose-answer h2,
+  .prose-answer h3 {
+    @apply mt-4 mb-1 text-[15px] font-semibold text-ink-900;
+  }
+  .prose-answer code {
+    @apply rounded bg-slate-100 px-1 py-0.5 text-[13px];
+  }
+  .prose-answer table {
+    @apply my-3 w-full text-left text-sm;
+  }
+  .prose-answer th {
+    @apply border-b border-slate-200 py-1.5 pr-3 font-medium text-ink-700;
+  }
+  .prose-answer td {
+    @apply border-b border-slate-100 py-1.5 pr-3 align-top;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}

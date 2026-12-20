@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Secrets / local config
+.env
+
+# Data: user documents must never be committed
+data/raw/*
+data/processed/*
+data/samples/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+data/qdrant/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Models, experiment tracking, vector DB storage
+models/
+mlruns/
+qdrant_storage/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Deployment build output
+build/

@@ -1,0 +1,53 @@
+# DocuMind AI backend dependencies (Python 3.11).
+#
+# PyTorch is NOT listed here: the correct wheel depends on your GPU/CUDA.
+# Install it first (see README, "Setup"). RTX 50-series (Blackwell) GPUs need
+# the CUDA 12.8 build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+
+# Web API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+email-validator>=2.1
+httpx>=0.27            # also used by the API tests
+
+# Auth
+argon2-cffi>=23.1
+pyjwt>=2.8
+
+# Storage
+# On Windows with Smart App Control / Application Control, SQLAlchemy's compiled
+# extensions may be blocked. Reinstall it as pure Python if imports fail:
+#   set DISABLE_SQLALCHEMY_CEXT=1
+#   pip install --force-reinstall --no-deps --no-binary sqlalchemy "sqlalchemy>=2.0"
+sqlalchemy>=2.0
+qdrant-client>=1.12
+# grpcio is a qdrant-client dependency; 1.80.0 is pinned because newer Windows
+# wheels were blocked by Application Control on the development machine.
+grpcio==1.80.0
+
+# Document parsing
+pymupdf>=1.24
+pypdf>=5.0  # pure-Python fallback when a security policy blocks PyMuPDF's native library
+python-docx>=1.1
+
+# Numerics
+numpy>=1.26
+
+# Models
+sentence-transformers>=3.0
+transformers>=4.56
+# transformers 5.x installs the optional "kernels" package, whose native library is
+# blocked by Windows Smart App Control. That stops the embedding model from loading,
+# and every upload then fails. It isn't needed here, so remove it after installing:
+#   pip uninstall -y kernels
+accelerate>=0.34
+bitsandbytes>=0.46 ; platform_system != "Darwin"
+
+# Configuration
+pydantic>=2.7
+pydantic-settings>=2.3
+
+# Testing
+pytest>=8

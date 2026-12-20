@@ -1,0 +1,16 @@
+Product meeting notes - 14 October 2025
+
+Attendees: product, engineering, customer success.
+
+Decisions
+- The Enterprise Search API will launch on 1 December 2025 as a beta for 10 selected customers.
+- Pricing for the API will be usage-based: 0.50 EUR per 1,000 queries after a free tier of 50,000 queries per month.
+- Single sign-on (SSO) support is moved to Q1 2026 because the security lead position is still open.
+
+Action items
+- Engineering: finish rate limiting and audit logging before the beta (owner: platform team, due 20 November).
+- Customer success: select the 10 beta customers and schedule onboarding calls (due 7 November).
+- Product: write the public API documentation (due 25 November).
+
+Risks raised
+- Query latency above 800 ms for large customers; the target for the beta is under 500 ms at the 95th percentile.

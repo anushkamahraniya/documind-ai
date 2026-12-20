@@ -1,0 +1,50 @@
+{
+  "collections": [
+    {
+      "name": "Company Handbook",
+      "description": "HR policies and engineering onboarding"
+    },
+    {
+      "name": "Finance",
+      "description": "Quarterly business reviews"
+    },
+    {
+      "name": "Research",
+      "description": "Notes on retrieval and RAG"
+    },
+    {
+      "name": "Product",
+      "description": "Meeting notes and decisions"
+    }
+  ],
+  "documents": [
+    {
+      "file": "employee_handbook.pdf",
+      "collection": "Company Handbook"
+    },
+    {
+      "file": "engineering_onboarding.docx",
+      "collection": "Company Handbook"
+    },
+    {
+      "file": "q3_business_review.pdf",
+      "collection": "Finance"
+    },
+    {
+      "file": "rag_research_notes.md",
+      "collection": "Research"
+    },
+    {
+      "file": "product_meeting_notes.txt",
+      "collection": "Product"
+    }
+  ],
+  "questions": [
+    "How many days of paid leave do employees get per year?",
+    "What was the revenue growth in Q3 and what drove it?",
+    "How do I request to work remotely?",
+    "How does a cross-encoder differ from a bi-encoder?",
+    "When does the Enterprise Search API launch and how is it priced?",
+    "What is the company's current stock price?"
+  ]
+}
